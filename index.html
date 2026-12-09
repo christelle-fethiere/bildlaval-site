@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home | BILD</title>
+<meta name="description" content="BILD — Bar santé et centre d'entraînement à Laval. Ouverture prochaine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F4EDE3;
+    --cream-soft:#F8F3EA;
+    --paper:#FFFFFF;
+    --pale:#F7F4EF;
+    --ink:#2B211B;
+    --brown:#4A3423;
+    --muted:#6F6156;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Jost',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream-soft);font-weight:300;line-height:1.6;}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);}
+  img{display:block;max-width:100%;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:92vh;
+    background-image:url('hero.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+    padding:48px 24px 90px;
+  }
+  .hero .logo{width:150px;margin-bottom:9vh;}
+  .hero .slogan{
+    font-family:'Jost',sans-serif;font-weight:400;
+    letter-spacing:.28em;text-transform:uppercase;
+    font-size:.8rem;color:var(--ink);margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;max-width:800px;}
+  .hero .ouverture{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.45rem;margin:20px 0 34px;}
+  .btn{
+    display:inline-block;background:#14100D;color:#fff;text-decoration:none;
+    font-family:'Jost',sans-serif;font-weight:400;font-size:1rem;letter-spacing:.04em;
+    padding:15px 42px;border-radius:999px;border:none;cursor:pointer;
+  }
+  .btn:hover{background:var(--brown);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:90px 24px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  .section-title{text-align:center;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:56px;}
+
+  .univers{background:var(--paper);}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+  .cols figure{margin-bottom:28px;}
+  .cols img{width:100%;height:340px;object-fit:cover;border-radius:18px;}
+  .cols h3{font-size:1.9rem;text-align:center;margin-bottom:14px;}
+  .cols p{text-align:center;color:var(--ink);max-width:420px;margin:0 auto;}
+
+  .fidelite{background:var(--pale);text-align:center;}
+  .fidelite h3{font-size:2rem;margin-bottom:18px;}
+  .fidelite p{max-width:560px;margin:0 auto;}
+
+  .bandeau{height:52vh;background-image:url('bandeau.jpg');background-size:cover;background-position:center;}
+
+  .app{background:var(--cream-soft);}
+  .app .narrow{max-width:560px;}
+  .app h2{font-size:2.4rem;margin-bottom:16px;}
+
+  .trouver{background:var(--cream-soft);padding-top:10px;text-align:left;}
+  .trouver .narrow{max-width:560px;margin:0 auto;text-align:center;}
+  .trouver h3{font-size:2rem;margin-bottom:16px;}
+  .trouver .horaire-titre{font-weight:500;margin-top:30px;font-family:'Jost',sans-serif;}
+  .trouver a{color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--cream);padding:56px 24px 34px;}
+  .footer-wrap{max-width:1080px;margin:0 auto;}
+  .footer-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:1px solid rgba(43,33,27,.18);}
+  .footer-top .logo{width:96px;}
+  .socials{display:flex;gap:12px;}
+  .socials a{
+    width:42px;height:42px;border-radius:50%;background:#14100D;color:#fff;
+    display:flex;align-items:center;justify-content:center;text-decoration:none;
+  }
+  .socials svg{width:20px;height:20px;fill:#fff;}
+  .newsletter{padding:34px 0 8px;max-width:520px;}
+  .newsletter h3{font-size:1.7rem;margin-bottom:16px;}
+  .newsletter form{display:flex;gap:10px;flex-wrap:wrap;}
+  .newsletter input{
+    flex:1;min-width:220px;padding:13px 16px;border:1px solid rgba(43,33,27,.35);
+    background:transparent;font-family:'Jost',sans-serif;font-size:1rem;color:var(--ink);
+  }
+  .newsletter .btn{padding:13px 30px;}
+  .legal{margin-top:30px;font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- FLOATING TEXT BUTTON ---------- */
+  .texto{
+    position:fixed;right:20px;bottom:20px;z-index:50;
+    background:#fff;color:#14100D;text-decoration:none;
+    font-family:'Jost',sans-serif;font-weight:400;font-size:.92rem;
+    padding:11px 20px;border-radius:999px;box-shadow:0 6px 22px rgba(0,0,0,.22);
+    display:flex;align-items:center;gap:8px;
+  }
+  .texto svg{width:16px;height:16px;fill:#14100D;}
+
+  @media (max-width:760px){
+    .cols{grid-template-columns:1fr;}
+    .hero .logo{width:120px;}
+    section{padding:64px 20px;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <img class="logo" src="logo.png" alt="bild.">
+    <p class="slogan">BILD your body. BILD your mind. BILD your life.</p>
+    <h1>Bar santé et centre d’entraînement</h1>
+    <p class="ouverture">Ouverture prochaine.</p>
+    <a class="btn" href="#univers">Découvrir le club</a>
+  </header>
+
+  <!-- DEUX UNIVERS -->
+  <section class="univers" id="univers">
+    <div class="wrap">
+      <h3 class="section-title">Deux univers, un même club</h3>
+      <div class="cols">
+        <div>
+          <figure><img src="bar-sante.jpg" alt="Bar santé"></figure>
+          <h3>Bar santé</h3>
+          <p>On se nourrit. Shakes, thés énergisants, cafés protéinés et boissons santé, préparés frais au comptoir ou précommandés dans l’app.</p>
+        </div>
+        <div>
+          <figure><img src="fit-club.jpg" alt="Fit Club"></figure>
+          <h3>Fit Club</h3>
+          <p>On bouge. Des cours de groupe à Laval, en petit groupe : force, mobilité et esprit. Chaque cours inclut un thé et aloès avant, et un shake de protéines après.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARTE FIDÉLITÉ -->
+  <section class="fidelite">
+    <h3>Ma carte fidélité</h3>
+    <p>Au bar santé, chaque visite compte. Ta carte se remplit visite après visite, des récompenses se débloquent en chemin, et ta 13e visite t’offre un drink gratuit. Ta carte vit dans l’app, on la scanne au comptoir.</p>
+  </section>
+
+  <!-- PHOTO PLEINE LARGEUR -->
+  <div class="bandeau" role="img" aria-label="Shake bild."></div>
+
+  <!-- L'APP -->
+  <section class="app">
+    <div class="wrap">
+      <div class="narrow">
+        <h2>L’app bild.</h2>
+        <p>Réserve tes cours, précommande tes drinks et suis ta carte fidélité, tout au même endroit. L’app bild. arrive bientôt sur App Store et Google Play. Inscris-toi à l’infolettre ci-dessous pour être avisée du lancement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOUS TROUVER -->
+  <section class="trouver">
+    <div class="narrow">
+      <h3>Nous trouver</h3>
+      <p>1043-1045, boulevard des Laurentides, Laval. Ouverture prochaine. Écris-nous: <a href="mailto:info@bildlaval.com">info@bildlaval.com</a>. Suis-nous sur Instagram <a href="https://www.instagram.com/bild.laval">@bild.laval</a></p>
+      <p class="horaire-titre">Horaire du bar</p>
+      <p>À VENIR.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-wrap">
+      <div class="footer-top">
+        <img class="logo" src="logo.png" alt="bild.">
+        <div class="socials">
+          <a href="mailto:info@bildlaval.com" aria-label="E-mail">
+            <svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5zm2 .5V19h16V5.5l-8 6-8-6z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/bild.laval" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="newsletter">
+        <h3>Restez informés</h3>
+        <form action="https://formsubmit.co/info@bildlaval.com" method="POST">
+          <input type="email" name="email" placeholder="E-mail" required>
+          <input type="hidden" name="_subject" value="Nouvelle inscription à l'infolettre — bildlaval.com">
+          <button class="btn" type="submit">S’inscrire</button>
+        </form>
+      </div>
+      <div class="legal">
+        <span>© 2026 BILD</span>
+        <span>BILD est opéré par 9344-8397 Québec inc.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="texto" href="sms:+15142341457">
+    <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.1z"/></svg>
+    Contactez-nous par texto
+  </a>
+
+</body>
+</html>
