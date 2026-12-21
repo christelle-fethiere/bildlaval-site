@@ -25,18 +25,16 @@
   img{display:block;max-width:100%;}
 
   .hero{
+    text-align:center;
+    padding:40px 24px 26px;
+  }
+  .hero-inner{max-width:640px;margin:0 auto;}
+  .photo-band{
+    height:330px;
     background-image:url('priority-hero.jpg');
     background-size:cover;
-    background-position:center 58%;
-    text-align:center;
-    padding:44px 24px 170px;
-    position:relative;
+    background-position:center 62%;
   }
-  .hero::after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(to bottom, rgba(243,238,231,.93), rgba(243,238,231,.45) 52%, rgba(248,243,234,1));
-  }
-  .hero-inner{position:relative;z-index:1;max-width:640px;margin:0 auto;}
   .hero .logo{width:132px;margin:0 auto 26px;}
   .kicker{
     font-weight:500;letter-spacing:.28em;text-transform:uppercase;
@@ -45,7 +43,7 @@
   .hero h1{font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.08;}
   .hero h1 em{font-style:italic;}
 
-  main{padding:0 24px 70px;margin-top:-64px;position:relative;z-index:2;}
+  main{padding:0 24px 70px;margin-top:-72px;position:relative;z-index:2;}
   .card{
     max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:22px;
     padding:38px 32px 34px;box-shadow:0 18px 50px rgba(36,35,32,.13);
@@ -101,6 +99,8 @@
     </div>
   </header>
 
+  <div class="photo-band" role="img" aria-label="Le studio bild. à Laval"></div>
+
   <main>
     <div class="card">
       <div id="formulaire">
@@ -134,7 +134,7 @@
   </main>
 
   <footer>
-    <p class="addr">bild. — 1043-1045, boulevard des Laurentides, Laval</p>
+    <p class="addr">bild. — Laval</p>
     <p>Suis-nous sur Instagram <a href="https://www.instagram.com/bild.laval">@bild.laval</a></p>
     <p style="margin-top:14px;font-size:.82rem;">© 2026 BILD — BILD est opéré par 9344-8397 Québec inc.</p>
   </footer>
