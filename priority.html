@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bild's Fitclub Priority List | bild.</title>
+<meta name="description" content="Bild's Fitclub Priority List — L'horaire officiel des cours arrive en janvier à Laval. Entre sur la liste pour le recevoir en premier et réserver ta place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EEE7;
+    --cream-soft:#F8F3EA;
+    --beige:#DCCDBD;
+    --taupe:#A68D7D;
+    --brown:#574133;
+    --charcoal:#242320;
+    --ink:#2B211B;
+    --muted:#6F6156;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Jost',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream-soft);font-weight:300;line-height:1.6;}
+  h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--ink);}
+  img{display:block;max-width:100%;}
+
+  .hero{
+    background-image:url('priority-hero.jpg');
+    background-size:cover;
+    background-position:center 58%;
+    text-align:center;
+    padding:44px 24px 170px;
+    position:relative;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(to bottom, rgba(243,238,231,.93), rgba(243,238,231,.45) 52%, rgba(248,243,234,1));
+  }
+  .hero-inner{position:relative;z-index:1;max-width:640px;margin:0 auto;}
+  .hero .logo{width:132px;margin:0 auto 26px;}
+  .kicker{
+    font-weight:500;letter-spacing:.28em;text-transform:uppercase;
+    font-size:.78rem;color:var(--brown);margin-bottom:14px;
+  }
+  .hero h1{font-size:clamp(2.4rem,7vw,3.8rem);line-height:1.08;}
+  .hero h1 em{font-style:italic;}
+
+  main{padding:0 24px 70px;margin-top:-64px;position:relative;z-index:2;}
+  .card{
+    max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:22px;
+    padding:38px 32px 34px;box-shadow:0 18px 50px rgba(36,35,32,.13);
+    border:1px solid rgba(166,141,125,.35);
+  }
+  .card p.lead{font-size:1.12rem;text-align:center;color:var(--ink);}
+  .card p.lead strong{font-weight:500;}
+  .perks{
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px;
+  }
+  .perks span{
+    background:var(--cream);color:var(--brown);border:1px solid var(--beige);
+    border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:400;
+  }
+  form{margin-top:22px;}
+  label{display:block;font-size:.92rem;font-weight:500;color:var(--brown);margin:16px 0 6px;letter-spacing:.02em;}
+  input[type="text"],input[type="tel"],input[type="email"]{
+    width:100%;padding:14px 16px;border:1px solid rgba(87,65,51,.4);border-radius:12px;
+    background:var(--cream-soft);font-family:'Jost',sans-serif;font-size:1.05rem;color:var(--ink);
+  }
+  input:focus{outline:2px solid var(--taupe);outline-offset:1px;}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:.88rem;color:var(--muted);}
+  .consent input{margin-top:4px;accent-color:var(--brown);width:17px;height:17px;flex:none;}
+  .btn{
+    width:100%;margin-top:24px;background:var(--charcoal);color:var(--cream);
+    font-family:'Jost',sans-serif;font-weight:500;font-size:1.05rem;letter-spacing:.03em;
+    padding:16px 30px;border-radius:999px;border:none;cursor:pointer;
+  }
+  .btn:hover{background:var(--brown);}
+  .btn:disabled{opacity:.6;cursor:wait;}
+  .fineprint{text-align:center;font-size:.85rem;color:var(--muted);margin-top:16px;}
+
+  .merci{display:none;text-align:center;padding:12px 0 4px;}
+  .merci .check{
+    width:64px;height:64px;border-radius:50%;background:var(--brown);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin:0 auto 18px;
+  }
+  .merci h2{font-size:1.9rem;margin-bottom:10px;}
+  .erreur{display:none;background:#F8E9E2;border:1px solid #D9A58C;color:#7A3B22;border-radius:12px;padding:12px 16px;margin-top:18px;font-size:.95rem;text-align:center;}
+
+  footer{text-align:center;padding:0 24px 44px;color:var(--muted);font-size:.92rem;}
+  footer .addr{color:var(--ink);font-weight:400;}
+  footer a{color:var(--brown);}
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <img class="logo" src="logo.png" alt="bild.">
+      <p class="kicker">Fitclub</p>
+      <h1>Bild's Fitclub <em>Priority List</em></h1>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div id="formulaire">
+        <p class="lead">L'horaire officiel des cours arrive <strong>en janvier à Laval</strong>. Entre sur la liste pour le <strong>recevoir en premier</strong> et <strong>réserver ta place</strong>.</p>
+        <div class="perks">
+          <span>20 places par cours</span>
+          <span>Premier cours gratuit</span>
+        </div>
+        <form id="priority-form" novalidate>
+          <label for="prenom">Prénom</label>
+          <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+          <label for="cellulaire">Cellulaire</label>
+          <input type="tel" id="cellulaire" name="cellulaire" autocomplete="tel" placeholder="514 000-0000" required>
+          <label for="courriel">Courriel</label>
+          <input type="email" id="courriel" name="courriel" autocomplete="email" placeholder="ton@courriel.com" required>
+          <div class="consent">
+            <input type="checkbox" id="consentement" required>
+            <span>J'accepte de recevoir un texto et un courriel de bild. quand l'horaire officiel des cours sera publié.</span>
+          </div>
+          <button class="btn" type="submit" id="submit-btn">Ajouter mon nom à la Priority List</button>
+          <p class="fineprint">Un texto et un courriel, quand l'horaire sort. Rien d'autre.</p>
+          <div class="erreur" id="erreur">Ça n'a pas fonctionné. Vérifie ton numéro et réessaie.</div>
+        </form>
+      </div>
+      <div class="merci" id="merci">
+        <div class="check">✓</div>
+        <h2>T'es sur la liste</h2>
+        <p>On te texte l'horaire officiel des cours dès qu'il est publié, avant tout le monde. À bientôt chez bild., à Laval.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="addr">bild. — 1043-1045, boulevard des Laurentides, Laval</p>
+    <p>Suis-nous sur Instagram <a href="https://www.instagram.com/bild.laval">@bild.laval</a></p>
+    <p style="margin-top:14px;font-size:.82rem;">© 2026 BILD — BILD est opéré par 9344-8397 Québec inc.</p>
+  </footer>
+
+<script>
+  // Adresse de réception des inscriptions (Google Sheet « BILD Priority List », compte info@bildlaval.com).
+  // À remplir avec l'adresse du script déployé avant la publication de la page.
+  var PRIORITY_LIST_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyKvjGLxRe_Us-A-cv-a1JPJtPaIUj8cVv5Ty_9_ooqL0yU7K_GidsSUbuqO-uzPWvUQQ/exec';
+  document.getElementById('priority-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var prenom = document.getElementById('prenom').value.trim();
+    var cell = document.getElementById('cellulaire').value.trim();
+    var courriel = document.getElementById('courriel').value.trim();
+    var consent = document.getElementById('consentement').checked;
+    var erreur = document.getElementById('erreur');
+    var btn = document.getElementById('submit-btn');
+    erreur.style.display = 'none';
+    if (!prenom || cell.replace(/\D/g, '').length < 10 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(courriel) || !consent) {
+      erreur.textContent = "Il manque quelque chose : ton prénom, un numéro de cellulaire complet, un courriel valide, et la case de consentement.";
+      erreur.style.display = 'block';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'On ajoute ton nom...';
+    var corps = new URLSearchParams();
+    corps.append('prenom', prenom);
+    corps.append('cellulaire', cell);
+    corps.append('courriel', courriel);
+    corps.append('consentement', 'Oui');
+    fetch(PRIORITY_LIST_ENDPOINT, {
+      method: 'POST',
+      body: corps
+    }).then(function (r) {
+      if (!r.ok) throw new Error('send failed');
+      document.getElementById('formulaire').style.display = 'none';
+      document.getElementById('merci').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = 'Ajouter mon nom à la Priority List';
+      erreur.textContent = "Ça n'a pas fonctionné. Réessaie dans un moment.";
+      erreur.style.display = 'block';
+    });
+  });
+</script>
+
+</body>
+</html>
